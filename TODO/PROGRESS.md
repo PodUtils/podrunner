@@ -1,6 +1,6 @@
 # Progress
 
-`TODO/INDEX.md` holds 740 entries: 65 open, 53 partial, 26 blocked, 596 done.
+`TODO/INDEX.md` holds 741 entries: 66 open, 53 partial, 26 blocked, 596 done.
 
 This page has the counts, the state, the work order and the questions for
 the owner. `docs/HANDOFF.md` has the pins and what is proven. Write the
@@ -20,10 +20,12 @@ current state only; git keeps the history.
   tests of the job `test` under the long TMPDIR of T-740, and the scheduled
   `level2.yml`. podvm `0.2.0-beta.41` and podnet `0.4.0-beta.21` are out
   and not taken (T-745).
-- githome and cfb come first (the owner, 2026-11-18, `docs/decisions.md`,
-  "githome and cfb first"): podrunner accommodates each need and ask of
-  theirs. The coordinator is the session of podcrates (COORD-086, GitHub
-  #293). The one channel to the other projects is COORD issues.
+- podrunner accommodates each need and ask of githome and cfb (the owner,
+  2026-11-18, `docs/decisions.md`, "The needs of githome and cfb"). No
+  project has priority over another (the owner, 2026-12-01): this page is
+  the only work order of podrunner, and each ask takes its place in it.
+  The coordinator is the session of podcrates (COORD-086, GitHub #293).
+  The one channel to the other projects is COORD issues.
 - The `microvm` kind and the `incus` kind (no NIC, one channel) pass on real
   guests and instances, with an engine, `docker build` and `docker:dind`
   (T-103, T-124, T-157, T-516, T-672). The Incus AppArmor profile before
@@ -91,6 +93,8 @@ Waits:
   T-691 (COORD-140, #367), T-707 (COORD-145, #373), T-714 (COORD-146,
   #375) and T-724, T-726, T-732 (COORD-148 to 150, #379 to #381). T-743
   (COORD-151, #383) has no answer.
+- podcrates: T-746 waits for the `todo archive` command of `pod-todo`
+  (the owner, 2026-12-01).
 - The live gates (GitHub #74, #75): T-032, T-033, T-040.
 - Other projects: T-543 and T-544 (COORD-103, #313; COORD-106, #316),
   T-558 to T-560 (COORD-106, COORD-107, #317), T-496 (COORD-089, #296 ask

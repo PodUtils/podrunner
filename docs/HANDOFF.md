@@ -61,8 +61,9 @@ milestones M-A, M-B and L2 hold. M-C and M-D wait for the live gates.
 
 `TODO/PROGRESS.md` has the work order and the waits on other projects.
 `TODO/issues.md` has the state of each COORD issue and each open tracker.
-An issue is open exactly when one of its entries is not done. githome and
-cfb come first (the owner, 2026-11-18, `docs/decisions.md`).
+An issue is open exactly when one of its entries is not done. No project
+has priority over another: each ask, also of githome and cfb, takes its
+place in the work order (the owner, 2026-12-01, `docs/decisions.md`).
 
 ## Talk between sessions
 
@@ -85,8 +86,10 @@ cfb come first (the owner, 2026-11-18, `docs/decisions.md`).
   did not record. A change of only `TODO/` after a recorded tree needs
   `cargo todo check`. A change of Markdown needs a full run: tests compile
   `docs/cli.md` and `docs/contracts/`.
-- Try direct workflow dispatch before you use a `[gh action] requested`
-  issue. Follow [A run of a workflow](maintenance.md#a-run-of-a-workflow).
+- Probe at the start of the session whether it can dispatch a workflow:
+  the right comes from the account that started the session. If it can,
+  dispatch directly; if it cannot, use a `[gh action] requested` issue.
+  Follow [A run of a workflow](maintenance.md#a-run-of-a-workflow).
   A push that changes a crate of the units or `images/` starts `runner-image.yml`
   (about 2.5 hours): batch the pushes, and cancel an older run when a newer
   one covers the same images (`docs/maintenance.md`, "A run of a workflow").

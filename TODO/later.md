@@ -21223,3 +21223,44 @@ volume (T-603) are not in beta.41.
 `gh workflow run runner-image.yml -R PodUtils/podrunner --ref main` passes for both architectures with the
 new pins, and `gh workflow run user-gate.yml -R PodUtils/podrunner --ref main -f images_run=RUN` passes with
 the id of that run.
+
+# T-746: Adopt the todo archive command of pod-todo in podrunner-todo
+
+**Source:** the owner's ruling of 2026-12-01, "The archive of done entries" (`docs/decisions.md`)
+**Category:** chore
+**Milestone:** later
+**Priority:** P3
+**Effort:** S
+**Status:** open
+
+## Problem
+
+The record keeps growing with done entries: `TODO/INDEX.md` has 596 done entries of 741, and they stay in the
+area files. The owner ruled on 2026-12-01: the record tooling gets a command `todo archive` that moves done
+entries out of the area files into an archive that the checker still reads, so that each id and each
+citation stays valid. Until the command exists, the record stays whole. The crate `pod-todo` of podcrates
+owns the implementation (PodUtils/podcrates, the `todo archive` command of `pod-todo`); a repository with its
+own record tool adopts or mirrors it. podrunner has its own record crate, `crates/podrunner-todo`, which
+takes `pod-todo` by the tag of podcrates.
+
+## Premise
+
+Read `docs/decisions.md`, `TODO/RULES.md` and `crates/podrunner-todo` on 2026-12-01. The `todo archive`
+command of `pod-todo` does not exist yet; podcrates `main` has no release with it. Not measured: the size of
+the record after an archive.
+
+## Approach
+
+1. When a tag of podcrates has the `todo archive` command of `pod-todo`, take that tag in `Cargo.toml`.
+2. Adopt the command in `crates/podrunner-todo` (`cargo todo archive`), or mirror it if `podrunner-todo`
+   cannot call it, with the same archive format and the same rules as podcrates.
+3. Run it on the record, check that the checker still resolves each id in `TODO/`, `docs/` and `AGENTS.md`,
+   and give its use in `TODO/RULES.md`, section 1.
+
+## Prove
+
+`cargo todo archive` moves each done entry out of the area files, then `cargo todo check` exits 0.
+
+## Start condition
+
+A tag of podcrates has the `todo archive` command of `pod-todo`.

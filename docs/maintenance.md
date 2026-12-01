@@ -218,23 +218,33 @@ A push to `main` starts `gate.yml` and `secrets.yml`. A push of `docs/` or
 `TODO/` only starts no other workflow; `runner-image.yml` and `level2.yml`
 start on their paths. A newer push cancels a queued gate run.
 
-1. Check the workflow, ref, and inputs before you send a dispatch. Check
+The right to dispatch a workflow comes from the account that started the
+session, so it differs from session to session (the owner, 2026-12-01,
+`docs/decisions.md`).
+
+1. Probe at the start of the session, or before the first dispatch: send
+   the dry run of `issue-sync.yml`, which changes nothing, with the GitHub
+   MCP tool `actions_run_trigger` or with
+   `gh workflow run issue-sync.yml --repo PodUtils/podrunner --ref main -f dry_run=true`.
+   Confirm its run (step 4). A run that starts means that the session can
+   dispatch; a refusal (403, 404 or no credential) on both paths means
+   that it cannot.
+2. Check the workflow, ref, and inputs before you send a dispatch. Check
    recent runs for one that already covers the work.
-2. Try the GitHub MCP tool `actions_run_trigger` if it is available. If
-   the tool is missing or its credential lacks access, try the
-   authenticated local client with
+3. If the probe passed, dispatch directly with the path that passed:
+   `actions_run_trigger`, or
    `gh workflow run WORKFLOW --repo PodUtils/podrunner --ref REF`.
    Add the required inputs with `-f KEY=VALUE`. Correct errors in the
    workflow, ref, or inputs before you try again.
-3. Confirm the run with `actions_list`, `actions_get`, the mirror, or
+4. Confirm the run with `actions_list`, `actions_get`, the mirror, or
    `gh run list --repo PodUtils/podrunner --workflow WORKFLOW --event workflow_dispatch`.
    If a dispatch times out or gives an unclear result, check for its run
    before you retry or use an issue.
-4. If both direct paths are unavailable or denied and the task permits
-   an issue, use one `[gh action] requested` issue. Check for an open
-   request first. Give the workflow, exact ref or commit, inputs, reason,
-   and the direct dispatch paths you tried. Keep credentials out of the
-   issue.
+5. Only if the probe failed, use one `[gh action] requested` issue. Check
+   for an open request first. Give the workflow, exact ref or commit,
+   inputs, reason, and the result of the probe. Keep credentials out of
+   the issue. A rule that applies only to the issue process applies only
+   while a request is open.
 
 A push that changes a crate of the units, `images/` or a measure script
 starts `runner-image.yml` (about 2.5 hours; its x86_64 job has a limit of

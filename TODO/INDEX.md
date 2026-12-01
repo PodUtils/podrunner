@@ -36,15 +36,15 @@ acceptance, later The crate dependencies later than v1.
 
 ## Entries
 
-**740 entries: 65 open, 53 partial, 26 blocked, 596 done.**
+**741 entries: 66 open, 53 partial, 26 blocked, 596 done.**
 
 | Priority | open | partial | blocked | done | total |
 | --- | --- | --- | --- | --- | --- |
 | P0 | 1 | 0 | 0 | 2 | 3 |
 | P1 | 1 | 23 | 2 | 100 | 126 |
 | P2 | 12 | 19 | 10 | 288 | 329 |
-| P3 | 51 | 11 | 14 | 206 | 282 |
-| **All** | 65 | 53 | 26 | 596 | 740 |
+| P3 | 52 | 11 | 14 | 206 | 283 |
+| **All** | 66 | 53 | 26 | 596 | 741 |
 
 | ID | Priority | Effort | Milestone | Category | Status | Item |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -788,3 +788,4 @@ acceptance, later The crate dependencies later than v1.
 | [T-743](later.md) | P3 | S | later | defect | blocked | An error of evaluation of one job ends the whole local run |
 | [T-744](later.md) | P1 | S | later | defect | open | The gate and level2 on main fail: an advisory and three tests under a long TMPDIR |
 | [T-745](later.md) | P2 | M | later | chore | open | Take podvm 0.2.0-beta.41 and podnet 0.4.0-beta.21 |
+| [T-746](later.md) | P3 | S | later | chore | open | Adopt the todo archive command of pod-todo in podrunner-todo |

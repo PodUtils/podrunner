@@ -86,10 +86,12 @@ everything must be statically compiled." (the owner, 2026-11-05)
   owner, 2026-11-16). Give this rule to each subagent in its brief.
 * For issue and comment writes, use the MCP tools of GitHub, or
   authenticated `gh` (`gh issue create`, `gh issue edit`,
-  `gh issue comment`) when GitHub MCP tools are absent. For a
-  workflow dispatch, first check the workflow and try direct dispatch
-  with GitHub MCP or an authenticated `gh`. Use a `[gh action] requested`
-  issue only after the direct paths fail. Follow
+  `gh issue comment`) when GitHub MCP tools are absent.
+* The right to dispatch a workflow comes from the account that started
+  the session, so it differs from session to session (the owner,
+  2026-12-01). At the start of the session, or before the first dispatch,
+  probe it. If the session can dispatch, dispatch directly. Only if it
+  cannot, use a `[gh action] requested` issue. Follow
   [A run of a workflow](docs/maintenance.md#a-run-of-a-workflow).
 * To read another project, read its repository on GitHub or a local
   clone in the scratchpad. Do not push to it.
@@ -197,10 +199,11 @@ component keeps its own licence and is listed in `THIRD_PARTY.md`.
 * Work unattended: take the next entry of the work order, and continue
   until the owner interrupts. Ask the owner only for a change of a
   ruling.
-* The needs of githome and cfb come first (the owner, 2026-11-18,
-  `docs/decisions.md`): podrunner accommodates each need and ask of
-  theirs, and settles each unknown and limit that blocks one. All of
-  PodUtils works to make podrunner complete and stable for them.
+* podrunner accommodates each need and ask of githome and cfb, and
+  settles each unknown and limit that blocks one (the owner, 2026-11-18,
+  `docs/decisions.md`). No project has priority over another (the owner,
+  2026-12-01): an ask of githome, cfb or another project takes its place
+  in the work order of `TODO/PROGRESS.md` as each other entry.
 
 ## 11. Checks before each push
 
