@@ -27,8 +27,16 @@ The other projects of PodUtils:
   driver. A change of podvm is a COORD issue `(to podvm)`.
 * podnet (`PodUtils/podnet`): `podnet pod` holds the egress of a unit.
   podrunner talks to it by COORD issues.
+* static-pkgs (`PodUtils/static-pkgs`): static binary builds and
+  releases of tools that PodUtils pins by SHA-256.
+* podos (`PodUtils/podos`): the PodUtils Linux distribution (kernel and
+  userland; `PodUtils/podos#1`).
 
-A session of podrunner does not edit podcrates, podvm, podnet or podssh.
+A session of podrunner does not edit other repositories under `PodUtils`.
+To write to another session, open a COORD issue in `PodUtils/podrunner`
+titled `COORD-NNN: subject (to OTHER)`, with OTHER one of `podcrates`,
+`podvm`, `podnet`, `podssh`, `static-pkgs`, `podos`, any sibling
+repository under `PodUtils`, or `all`.
 A source file has at most 500 lines.
 
 ## 2. The rule of the owner

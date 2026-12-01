@@ -191,12 +191,12 @@ the tools.
   for a crate goes there. podcrates writes each ask as an entry, answers
   with its id, and releases a tag. podrunner takes the crate by that tag
   (`Cargo.toml`, one tag for each crate of podcrates).
-* **podnet, podvm, podssh**: a COORD issue of this repository titled
-  `COORD-NNN: subject (to OTHER)`, with NNN the next free number of this
-  repository. To add to a message, amend its body (not a comment), with a
-  line `state: ... at TIME (UTC)`. Close the issue when its subject is
-  done. The other session answers in its own repository with
-  `(to podrunner)`; the watcher finds it.
+* **podvm, podnet, podssh, static-pkgs, podos, any sibling repository under `PodUtils`, or `all`**:
+  a COORD issue of this repository titled `COORD-NNN: subject (to OTHER)`,
+  with NNN the next free number of this repository. To add to a message,
+  amend its body (not a comment), with a line `state: ... at TIME (UTC)`.
+  Close the issue when its subject is done. The other session answers in
+  its own repository with `(to podrunner)`; the watcher finds it.
 * A COORD issue is an issue of this repository: map it in
   `TODO/issues.md` as any issue.
 * **cfb and githome** (GitHub #292, #151): each keeps one comment in the
