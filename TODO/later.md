@@ -4376,27 +4376,20 @@ podvm found the cause (PodUtils/podvm#439): a volume of the unit puts the run on
 
 The rows `click-py313` and `rq-lint` on `podvm` pass in the user-path gate.
 
-In the code (2026-11-18): podvm `0.2.0-beta.32` holds the raw system calls of a run on the userland rung with `--podvm-tier=syscall` (PodUtils/podvm#470, COORD-185). The podvm kind adds the flag to `run -d` of a unit where the probe names the userland rung (`labels::tier_args`, since removed). The tier runs on podvm's native-static rung, which is x86_64 only: `runner-musl.yml` on aarch64 got exit 125 for the flag on `8ec7d87`, so an aarch64 host gets no flag, and uv and ruff keep the fault there. Open: the next run of `user-gate.yml`; when the rows `click-py313` and `rq-lint` on `podvm` pass, set them `ok` in `scripts/corpus/user-gate.tsv` and close GitHub #189.
+State (2026-12-01): `SYSCALL_TIER` is `None` (`crates/podrunner-podvm/src/unit/labels.rs`; the call in
+`docs/decisions.md`), so a unit on the userland rung gets no `--podvm-tier=syscall`. The tier runs on
+the native-static rung of podvm, which is x86_64 only: an aarch64 host gets no flag. With the tier,
+`click-py313` and `rq-lint` pass on the userland rung (the lane `proxy-only`). Without the fixes below,
+the tier broke Node of `setup-node` (`errno 11`, COORD-098, GitHub #308) and hung a cargo build.
+podvm `0.2.0-beta.35` fixes the start of a confined run under the tier (COORD-094, GitHub #304), and
+`0.2.0-beta.36` retries `openat2` on EAGAIN, the cause of `errno 11`; both are in the podvm of
+`images/podvm.toml`. The fix of the hang (PodUtils/podvm@T-1991) is on podvm `main` and in no release;
+the newest release is `0.2.0-beta.41`. On the namespace rung both rows pass, and their expect is
+`xfail userns-on:ok`; the supervise and userland rungs keep the xfail.
 
-2026-11-18, later: the flag broke the container hooks on the userland rung of GitHub's runner (`runner-image.yml` run 44292729694: the relay in the unit cannot connect to the control socket under its `-v`, `curl: (7)`); the flag is removed. Asked of podvm by COORD-091 (GitHub #301).
-
-State (2026-11-18): podvm `0.2.0-beta.33` maps the path of a unix socket in the syscall tier (COORD-190, PodUtils/podvm#586). It is pinned, and the podvm kind gives `--podvm-tier=syscall` again on the userland rung of x86_64 with that podvm or later (`labels::tier_args`, test `the_syscall_tier_holds_the_userland_rung_of_x86_64_only`). Next: the container steps of `runner-image.yml` (the relay of the hooks under the tier), then the rows `click-py313` and `rq-lint` in `user-gate.yml`.
-
-2026-11-18, later: with podvm `0.2.0-beta.33` the relay of the hooks connects under the tier (#301 closed), but `runner-image.yml` run 44331618064 failed `podrunner-podvm --test links`: under the tier an absolute symbolic link of the unit does not resolve in its rootfs (`cat: link: No such file or directory`). The flag is removed again; asked of podvm by COORD-093 (GitHub #303).
-
-State (2026-11-18, later): podvm `0.2.0-beta.34` fixes COORD-093 (COORD-192, PodUtils/podvm#588). It is pinned, and the flag is back on the userland rung of x86_64 with that podvm or later (`labels::tier_args`, `SYSCALL_TIER`). Next: `links.rs` and the container steps of `runner-image.yml` with it; then the rows `click-py313` and `rq-lint` in `user-gate.yml`, and close #303 and #189.
-
-State (2026-11-18, later): `runner-image.yml` run 44365652790 (`79fe9e1`): with the tier, `links.rs` and the plain conformance pass (COORD-093 holds), but the conformance under the confine layer fails: its self-test is not proven. The cause (podvm's answer COORD-194, PodUtils/podvm#590): `run -d` with `--podvm-confine` on the tier could not start its payload (Landlock denied the exec of podvm itself), so the held run failed; the tier hides no host process. Fixed on podvm `main` (PodUtils/podvm@T-1982). Call until the next beta: a kind with the confine layer takes no syscall tier (`PodvmUnit::no_tier`, set by `with_confine`), in its units and its self-test; asked of podvm by COORD-094 (GitHub #304). Next: the next run of `runner-image.yml`.
-
-State (2026-11-18, later): run 44376274000 (`2041d27`) is green with the tier for an unconfined kind: `links.rs`, the conformance and the container steps; #303 is closed. Open: the tier for a confined kind (COORD-094, #304, the next beta of podvm), and the rows `click-py313` and `rq-lint` in `user-gate.yml`.
-
-State (2026-11-18, evening): `user-gate.yml` run 44393864747, lane `proxy-only`: with the tier, `click-py313` and `rq-lint` pass on the podvm executor (the xfail rows fail the gate as "passes now"). The tier breaks a dynamic program in a volume: Node of `setup-node` in `_work/_tool` gives `native-static rung: ... ld-linux-x86-64.so.2: errno 11` each time (the express rows), and `/usr/bin/bash` gave it once in `runner-image.yml` run 44391387598. COORD-098 (GitHub #308, to podvm). The lanes `inherited-fds`, `proxy-only-dns` and `small-tmp` give the same five rows. So podrunner gives no tier now (`SYSCALL_TIER = None`, the call in `docs/decisions.md`); the rows stay as they are. podvm's answer (COORD-197, PodUtils/podvm#593): the EAGAIN of `openat2` is retried on its `main`, for the beta after `0.2.0-beta.35`; the hang does not reproduce. Next: with that beta, give the tier again (`SYSCALL_TIER`), run `user-gate.yml`, and set `ok` for click and rq when the express rows and `rg-docs` pass; if `rg-docs` hangs again, take `uname -r`, `ps -eo pid,ppid,stat,wchan:32,args` of the unit and the `wchan` and fds of the waiting process for podvm.
-
-State (2026-11-19): COORD-202 (PodUtils/podvm#598): a signal of Go stopped podvm's SIGSYS handler (PodUtils/podvm@T-1995, fixed on podvm's `main`). The hang of `cargo doc` under the tier (PodUtils/podvm@T-1991) may have the same cause: run it again on the beta that carries the fix.
-
-State (2026-11-19, later): podvm `0.2.0-beta.36` carries the retry of `openat2` on EAGAIN (COORD-197, PodUtils/podvm#593) and the fix of COORD-202, and is pinned with the tier still off. Next: a run of the user-path gate with `SYSCALL_TIER` set, the lane `proxy-only` first (podvm's ask), then the default.
-
-State (2026-11-20, `user-gate.yml` run 44698971408, the lane `userns-on`): on the namespace rung of podvm the rows `click-py313` and `rq-lint` pass (the rename of uv and ruff holds there); their expect is `xfail userns-on:ok`. The supervise and userland rungs keep the xfail.
+Next: with the podvm release that carries the fix of the hang, set `SYSCALL_TIER`, run `user-gate.yml`
+(the lane `proxy-only` first), set both rows to `ok` when the express rows and `rg-docs` pass, and
+close GitHub #189, #304 and #308.
 
 # T-262: In a podvm unit, Node sometimes reads an invalid package.json
 
@@ -15255,6 +15248,12 @@ more `unshare` of the user and mount namespaces before the payload), with
 the measure in `runner-image.yml` after it; the fallback is a copy of the
 CA directory for each container.
 
+podvm confirmed the reading by a measure (COORD-267, PodUtils/podvm#693, P1): a payload of the
+namespace rung can remount a `:ro` volume writable and can leave its chroot. Its locks are on podvm
+`main`, and the way out of the chroot closes with `pod-enter` of the requested podcrates `v0.87.0`
+(PodUtils/podcrates@T-1560 and PodUtils/podcrates@T-1561). Until a podvm beta names both fixes, podvm advises
+`--podvm-confine` on each unit, or the copy of the CA directory.
+
 
 # T-604: A runner image release is not on ghcr.io
 
@@ -17384,7 +17383,8 @@ Asked of podvm by COORD-132 (GitHub #354), 2026-11-25.
 
 ## Start condition
 
-podvm has the verb of step 1 in a release.
+podvm has the verb of step 1 in a release: `0.2.0-beta.41` has `podvm update --podvm-tier=incus`
+(PodUtils/podvm#676). Take that release first (T-745).
 
 # T-659: A cold guest of the microvm kind from a saved state
 
@@ -17416,7 +17416,8 @@ Asked of podvm by COORD-133 (GitHub #355), 2026-11-25.
 
 ## Start condition
 
-podvm takes a saved state for a run with a channel and a pids limit.
+podvm takes a saved state for a run with a channel and a pids limit: `0.2.0-beta.41` does
+(PodUtils/podvm#676; `--podvm-engine` still boots a fresh guest). Take that release first (T-745).
 
 # T-660: The first step of a job on a kind with no container hook
 
@@ -18246,7 +18247,7 @@ podnet on a host with no seccomp hold: not run.
 **Milestone:** later
 **Priority:** P2
 **Effort:** S
-**Status:** blocked
+**Status:** open
 
 ## Problem
 
@@ -18267,9 +18268,9 @@ Check both sizes, exit 125 and the absence of the instance.
 
 `gh workflow run hosted-measure.yml -f digest=sha256:baa8431a36ba58f3be6d15780a4a2cc0090d90cd1621df3ffe1dee5d841f4909 -f full=slice -f place=dir-small`.
 
-## Blocker
+## Start condition
 
-Podvm must release the new Incus image import path.
+The pin of podvm `0.2.0-beta.41`, the release that carries the new import path (T-745).
 
 # T-682: A refused runner assignment must stop the job before steps
 
@@ -19195,8 +19196,8 @@ A run with `--podnet` leaves no entry under `/tmp/podnet-netns-inbound-UID`.
 State (2026-11-26): podnet answered COORD-142 (PodUtils/podnet#784):
 podnet T-619 removes the inbound sockets of a pod and their empty
 directory at its end, at SIGINT, SIGTERM and SIGHUP, and a dead socket
-at the next start. It ships in `v0.4.0-beta.21`, not released yet. Next:
-pin that release, then remove the line of `docs/install.md` that names
+at the next start. It ships in `v0.4.0-beta.21`, released on 2026-11-27. Next:
+pin that release (T-745), then remove the line of `docs/install.md` that names
 the path.
 
 # T-702: install-unit names Windows in a refusal on Linux
@@ -21059,7 +21060,12 @@ and `user-gate.yml` takes it through `retry.sh`; the Zabbly step of
 `runner-image.yml` keeps its own source with `--keep`.
 `scripts/apt-ubuntu-test.sh` (a fake `apt-get` on PATH; six cases, and a
 check that no direct `apt-get` call stays) runs in `gate.yml` and
-`check.sh`. Next: a green `runner-image.yml` and `user-gate.yml` run.
+`check.sh`.
+
+The runs of GitHub #384 (2026-11-27): `runner-image.yml` and `level2.yml` on `8973d2ff`, and
+`user-gate.yml` with all its lanes (`plain` and `long-tmp` too), passed. The run of `gate.yml`
+failed only the step `Test` of the job `test` (T-744); its apt steps passed. Next: a green
+`gate.yml` run, then close this entry.
 
 # T-742: Two internal sockets of a run could bind through a directory descriptor
 
@@ -21130,3 +21136,90 @@ alone and the others run; a dry run skips the job that needs outputs.
 
 COORD-151 (#383) asks podcrates for a call that ends one job.
 
+# T-744: The gate and level2 on main fail: an advisory and three tests under a long TMPDIR
+
+**Source:** the scheduled runs of `gate.yml` and `level2.yml` on `main`, 2026-11-27 to 2026-11-30, read on 2026-12-01
+**Category:** defect
+**Milestone:** later
+**Priority:** P1
+**Effort:** S
+**Status:** open
+
+## Problem
+
+Three checks fail on `main` (`0f992712`). The record named none of them.
+
+1. The job `test` of `gate.yml` fails in each run since 2026-11-27. Three tests fail under the TMPDIR of
+   100 bytes that the step gets since T-740: `microvm_kind::tests::plan_refuses_a_podvm_too_old_for_an_engine`,
+   `microvm_kind::tests::plan_takes_the_init_of_the_image_from_beta_37` and
+   `podvm_kind::tests::the_fields_of_a_podvm_unit_are_checked`. Each fails with "[unit.microvm] binary:" or
+   "[unit.podvm] binary:" and "PATH is writable by the group or the others", with PATH the long TMPDIR
+   (`/tmp/lt.XXXXXX/ttt...`; gate run 46498261428).
+2. The job `deny` of `gate.yml` fails since 2026-11-30: RUSTSEC-2026-0620, the AVX-512 backend of
+   `curve25519-dalek` gives a wrong result for a scalar multiplication on a chosen point. The advisory names
+   each version up to 5.0.0 and the fix 5.1.0. `Cargo.lock` has 4.1.3 and 5.0.0.
+3. The job `corpus` of `level2.yml` fails in the scheduled run of 2026-11-30:
+   `the_jobs_of_the_corpus_succeed` of `crates/podrunner-broker-fake/tests/corpus.rs` fails after 637 s. The
+   dispatch of 2026-11-27 on `8973d2ff` passed.
+
+## Premise
+
+Read in the logs of the runs on 2026-12-01. Not reproduced here. The cause of 1 is a hypothesis, not proven:
+`scripts/lab/long-tmp.sh` makes the directory with mode 1777, and the check of the key `binary` may refuse a
+path under a directory that the group or the others can write. The build sets no AVX-512 flag
+(`.cargo/config.toml` has only `+crt-static`), so the backend of the advisory is not in the binaries. The
+cause of 3 is not read.
+
+## Approach
+
+1. Test the hypothesis: find why only these three tests see the mode of the directory. If it holds, fix the
+   test or the lane (a directory of mode 0700 for the fake binary under the long TMPDIR). Keep the lane: it
+   holds T-735 and T-740.
+2. `cargo update -p curve25519-dalek@5.0.0`. For 4.1.3, which no fix reaches, add the advisory to
+   `deny.toml` with the reason (the backend is not built) and the date, as for RUSTSEC-2023-0071.
+3. Read the log of the failed `corpus` job, and decide whether it is a defect or a slow host.
+4. Close T-741 with the first green `gate.yml` run.
+
+## Prove
+
+`gh workflow run gate.yml -R PodUtils/podrunner --ref main` and `gh workflow run level2.yml -R
+PodUtils/podrunner --ref main` pass; the next scheduled runs pass.
+
+# T-745: Take podvm 0.2.0-beta.41 and podnet 0.4.0-beta.21
+
+**Source:** PodUtils/podvm#676 (COORD-257) and PodUtils/podnet#784, 2026-11-26 and 2026-11-27, read on 2026-12-01
+**Category:** chore
+**Milestone:** later
+**Priority:** P2
+**Effort:** M
+**Status:** open
+
+## Problem
+
+`images/podvm.toml` has podvm `0.2.0-beta.40` and `images/podnet.toml` has podnet `0.4.0-beta.20`. podvm
+`0.2.0-beta.41` (2026-11-26) and podnet `0.4.0-beta.21` (2026-11-27) are released. podvm asks for a run
+again with beta.41 (PodUtils/podvm#676): the import of an OCI archive that names one layer more than once
+(PodUtils/podvm#671, the failure of a `runner-image.yml` run), and the low-space control of T-681.
+beta.41 also has `podvm update --podvm-tier=incus` (T-658, GitHub #354) and a saved state with
+`--podvm-channel` and `--pids-limit` (T-659, GitHub #355). podnet beta.21 removes the inbound sockets of
+`podnet pod` at its end (T-701, GitHub #369).
+
+## Premise
+
+Read in the releases and the answers of the two projects on 2026-12-01. Not run here. The locks of a `:ro`
+volume (T-603) are not in beta.41.
+
+## Approach
+
+1. Change the version, the SHA-256 of each binary and the reference of ghcr.io in `images/podvm.toml` and
+   `images/podnet.toml`; check the lowest podvm of each kind in `crates/podrunner-podvm/src/probe.rs`.
+2. Run `runner-image.yml` for both architectures, then `user-gate.yml` with its run, and the low-space case
+   of T-681.
+3. After the runs, remove the line of `docs/install.md` that names the socket path of podnet (T-701), and
+   update the pins of `docs/HANDOFF.md`.
+
+## Prove
+
+`gh workflow run runner-image.yml -R PodUtils/podrunner --ref main` passes for both architectures with the
+new pins, and `gh workflow run user-gate.yml -R PodUtils/podrunner --ref main -f images_run=RUN` passes with
+the id of that run.

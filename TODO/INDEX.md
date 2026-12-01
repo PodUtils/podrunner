@@ -36,15 +36,15 @@ acceptance, later The crate dependencies later than v1.
 
 ## Entries
 
-**738 entries: 62 open, 53 partial, 27 blocked, 596 done.**
+**740 entries: 65 open, 53 partial, 26 blocked, 596 done.**
 
 | Priority | open | partial | blocked | done | total |
 | --- | --- | --- | --- | --- | --- |
 | P0 | 1 | 0 | 0 | 2 | 3 |
-| P1 | 0 | 23 | 2 | 100 | 125 |
-| P2 | 10 | 19 | 11 | 288 | 328 |
+| P1 | 1 | 23 | 2 | 100 | 126 |
+| P2 | 12 | 19 | 10 | 288 | 329 |
 | P3 | 51 | 11 | 14 | 206 | 282 |
-| **All** | 62 | 53 | 27 | 596 | 738 |
+| **All** | 65 | 53 | 26 | 596 | 740 |
 
 | ID | Priority | Effort | Milestone | Category | Status | Item |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -723,7 +723,7 @@ acceptance, later The crate dependencies later than v1.
 | [T-678](later.md) | P2 | M | later | defect | done | Open disk and cache walk directories by descriptor |
 | [T-679](later.md) | P3 | S | later | defect | done | A local concurrency lock error reports an interrupted wait |
 | [T-680](later.md) | P3 | S | later | defect | done | Local doctor only checks the podnet file |
-| [T-681](later.md) | P2 | S | later | measurement | blocked | Repeat the low-space Incus proof on the next podvm release |
+| [T-681](later.md) | P2 | S | later | measurement | open | Repeat the low-space Incus proof on the next podvm release |
 | [T-682](later.md) | P1 | M | later | defect | done | A refused runner assignment must stop the job before steps |
 | [T-683](later.md) | P1 | S | later | defect | done | The bundled engine fails in an instance of Incus before 6.0.6 and 6.19 |
 | [T-684](later.md) | P2 | S | later | defect | done | A job hides bytes from the disk limit under a shut directory |
@@ -786,3 +786,5 @@ acceptance, later The crate dependencies later than v1.
 | [T-741](later.md) | P2 | S | later | defect | partial | A step of CI fails when a third-party apt source of the runner fails |
 | [T-742](later.md) | P3 | S | later | feature | open | Two internal sockets of a run could bind through a directory descriptor |
 | [T-743](later.md) | P3 | S | later | defect | blocked | An error of evaluation of one job ends the whole local run |
+| [T-744](later.md) | P1 | S | later | defect | open | The gate and level2 on main fail: an advisory and three tests under a long TMPDIR |
+| [T-745](later.md) | P2 | M | later | chore | open | Take podvm 0.2.0-beta.41 and podnet 0.4.0-beta.21 |

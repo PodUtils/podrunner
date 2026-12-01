@@ -14,7 +14,7 @@ numbers. `TODO/RULES.md` gives the rules.
 | #6 | DR-6: githome and cfb accept the restated G-02, G-03 and G-09 | closed (`docs/decisions.md`, 2026-11-11) | T-006 |
 | #7 | DR-7: a throwaway GitHub organization and App for live tests | closed (DR-7 yes, `6348aa0`) | T-007 |
 | #8 | Defaulted decisions DR-3 and DR-8 to DR-17: confirm in one reply | closed (`docs/decisions.md`, 2026-11-11) | T-008 |
-| #9 | Unknowns U1 to U25: register, owners and what settles each | open (U16 and the live rows are open; the live rows wait for #74 and #75) | T-009 |
+| #9 | Unknowns U1 to U26: register, owners and what settles each | open (U16 and the live rows are open; the live rows wait for #74 and #75) | T-009 |
 | #10 | v1 non-goals: deferred items and the trigger of each | closed (`docs/non-goals.md`) | T-010 |
 | #11 | Bootstrap: Cargo workspace, pinned toolchain, static musl build | closed (`9d2e4dd`, gate run 42934750114) | T-011 |
 | #12 | Bootstrap: CI gate (format, lint, tests, static probe, deny, file size) | closed (`9d2e4dd`, gate run 42934750114) | T-012 |
@@ -349,8 +349,8 @@ numbers. `TODO/RULES.md` gives the rules.
 | #351 | COORD-129: the take of podcrates v0.83.0 (to podcrates) | closed (2026-11-25: the take is pushed in 4fc871c; `level2.yml` 45521054644 and `runner-image.yml` 45521054564 on `4fc871c` green; gate 45521180777 on `83fb84c` green) | T-647 |
 | #352 | COORD-130: two optional fields of RealJob (pod-job): ref and repo_id (to podcrates) | closed (podcrates `v0.84.0` taken in `72cd0ab`; T-653 in `3391edc`. Gate 45588130630, level2 45588130595 and runner-image 45588130722 on `988df4f3` passed) | T-653 |
 | #353 | COORD-131: pod-job: warm and cold units in run-report.v1 and status.v1 (to podcrates) | closed (podcrates `v0.84.0` taken in `72cd0ab`; T-657 in `f2716a1`. Gate 45588130630, level2 45588130595 and runner-image 45588130722 on `988df4f3` passed) | T-657 |
-| #354 | COORD-132: incus tier: change the limits of a running instance (to podvm) | open (`pod-incus` in podcrates `v0.85.0` can PATCH the config with an ETag. Waits for `podvm update` in a release; T-658) | T-658, T-487 |
-| #355 | COORD-133: machine tier: a saved state for runs with --podvm-channel and --pids-limit (to podvm) | open (waits for a saved state with a channel and a pids limit in a release; T-659) | T-659, T-487 |
+| #354 | COORD-132: incus tier: change the limits of a running instance (to podvm) | open (`pod-incus` in podcrates `v0.85.0` can PATCH the config with an ETag. podvm `0.2.0-beta.41` has `podvm update --podvm-tier=incus` (PodUtils/podvm#676); T-658 takes it after T-745) | T-658, T-487 |
+| #355 | COORD-133: machine tier: a saved state for runs with --podvm-channel and --pids-limit (to podvm) | open (podvm `0.2.0-beta.41` has a saved state with a channel and a pids limit (PodUtils/podvm#676); T-659 takes it after T-745) | T-659, T-487 |
 | #356 | COORD-134: the take of podcrates v0.84.0 (to podcrates) | closed (taken in `72cd0ab`. Gate 45588130630, level2 45588130595 and runner-image 45588130722 on `988df4f3` passed) | T-664 |
 | #359 | COORD-135: bytes read through each cache volume (to podvm) | open (podvm#672: route A chosen; waits for a podvm release with `--podvm-count-reads`) | T-649 |
 | #360 | COORD-136: Podrunner takes podcrates v0.85.0 and hosted worker roles (to podcrates) | closed (take in `f6dd20ee`, roles in `1f66dd30`; gate 45773139781 and level2 45773148073 green on `de51766`) | T-675, T-676 |
@@ -360,24 +360,24 @@ numbers. `TODO/RULES.md` gives the rules.
 | #364 | COORD-138: incus tier: the bytes in use of the root disk of an instance in `inspect` (to podvm) | open (waits for the answer of podvm) | T-685 |
 | #365 | [gh action] requested | closed (on `6553e547` to `53879858`: gate 45810250751, secrets 45810256775, level2 45810263432, runner-image 45810269235 green; user-gate 45821762302 red only at the new lanes `fsize-1g` (T-638) and `cancel-container` (T-644), whose labs are fixed; `plain` holds T-688) | T-687, T-686, T-521, T-688, T-638 |
 | #366 | COORD-139: podrunner takes podcrates v0.86.0 (to podcrates) | closed (gate 45810250751 and level2 45810263432 green) | T-687 |
-| #367 | COORD-140: run-report.v1: an optional `unit.limits` with the limits a unit got (to podcrates) | open (waits for the answer of podcrates) | T-691 |
+| #367 | COORD-140: run-report.v1: an optional `unit.limits` with the limits a unit got (to podcrates) | open (answered in the notes of the requested podcrates `v0.87.0`, which has no tag; the entry takes it with that tag) | T-691 |
 | #368 | COORD-141: a `-v HOST:GUEST:overlay` volume mode: a read-only cache with a writable layer (to podvm) | open (waits for the answer of podvm) | T-650 |
-| #369 | COORD-142: podnet pod leaves /tmp/podnet-netns-inbound-UID/*.sock after its end (to podnet) | open (waits for the answer of podnet) | T-701 |
+| #369 | COORD-142: podnet pod leaves /tmp/podnet-netns-inbound-UID/*.sock after its end (to podnet) | open (podnet answered in PodUtils/podnet#784: the fix is in `v0.4.0-beta.21`, released on 2026-11-27; T-701 takes it after T-745) | T-701 |
 | #370 | [gh action] requested | closed (`level2.yml` 45852157087, `runner-image.yml` 45852164277 and `user-gate.yml` 45860032871 green; gate 45852144795 and secrets 45852150902 red, fixed in the commit that names #370) | T-515, T-597, T-638, T-644, T-645, T-655, T-689, T-692 |
 | #371 | COORD-143: a writable host volume that the host user can remove, on the machine and incus tiers (to podvm) | open (waits for the answer of podvm) | T-648, T-704 |
 | #372 | COORD-144: the unpacked bytes of an image in `inspect` before its first run (to podvm) | open (waits for the answer of podvm) | T-706 |
-| #373 | COORD-145: pod-fake-github: `container:` and `services:` jobs, and the log of a job (to podcrates) | open (waits for the answer of podcrates) | T-707 |
+| #373 | COORD-145: pod-fake-github: `container:` and `services:` jobs, and the log of a job (to podcrates) | open (answered in the notes of the requested podcrates `v0.87.0`, which has no tag; the entry takes it with that tag) | T-707 |
 | #374 | [gh action] requested | closed (gate 45894692855, secrets 45894696606 and `level2.yml` 45894700040 green; `runner-image.yml` 45894703793 red at the incus test of `cpu_s`, fixed in the commit that names T-520; `user-gate.yml` 45900663115 did not start its lanes) | T-252, T-509, T-520 |
-| #375 | COORD-146: status.v1: the cause of `no-tier-served` (to podcrates) | open (waits for the answer of podcrates) | T-714 |
+| #375 | COORD-146: status.v1: the cause of `no-tier-served` (to podcrates) | open (answered in the notes of the requested podcrates `v0.87.0`, which has no tag; the entry takes it with that tag) | T-714 |
 | #376 | [gh action] requested | closed (gate 45909311687 and `runner-image.yml` 45909317045 green; `user-gate.yml` 45916111280 red at `serve:job:engine:microvm` only, T-717) | T-509, T-520, T-717 |
 | #377 | [gh action] requested | closed (gate 45932032708 and `user-gate.yml` 45932036117 green; `serve:job:engine:microvm` passes) | T-509, T-717 |
-| #378 | COORD-147: lock the read-only flag of a `:ro` volume in the namespace rung (to podvm) | open (waits for the answer of podvm) | T-603 |
-| #379 | COORD-148: pod-actions-store `resolve`: an `except` list for composite actions (to podcrates) | open (waits for the answer of podcrates) | T-724 |
-| #380 | COORD-149: pod-actions-store: match the owner and the name of an action with no case (to podcrates) | open (waits for the answer of podcrates) | T-726 |
-| #381 | COORD-150: pod-actions-store: `uses: $/PATH` in a composite action (to podcrates) | open (waits for the answer of podcrates) | T-732 |
+| #378 | COORD-147: lock the read-only flag of a `:ro` volume in the namespace rung (to podvm) | open (podvm answered with COORD-267, PodUtils/podvm#693: confirmed, P1; its fix is partial on podvm `main` and needs `pod-enter` of the requested podcrates `v0.87.0`) | T-603 |
+| #379 | COORD-148: pod-actions-store `resolve`: an `except` list for composite actions (to podcrates) | open (answered in the notes of the requested podcrates `v0.87.0`, which has no tag; the entry takes it with that tag) | T-724 |
+| #380 | COORD-149: pod-actions-store: match the owner and the name of an action with no case (to podcrates) | open (answered in the notes of the requested podcrates `v0.87.0`, which has no tag; the entry takes it with that tag) | T-726 |
+| #381 | COORD-150: pod-actions-store: `uses: $/PATH` in a composite action (to podcrates) | open (answered in the notes of the requested podcrates `v0.87.0`, which has no tag; the entry takes it with that tag) | T-732 |
 | #382 | [gh action] requested | closed (gate 45944246650, `level2.yml` 45944250648 and `runner-image.yml` 45944254347 green; `user-gate.yml` 45951256201 green in each lane but `plain`, which failed at `apt-get update` of a third-party source, T-741) | T-730 |
 | #383 | COORD-151: pod-actions-workflow: end one job on an error of evaluation, not the run (to podcrates) | open (waits for the answer of podcrates) | T-743 |
-| #384 | [gh action] requested | open (gate, `level2.yml`, `runner-image.yml` and `user-gate.yml` on `b534ba60`) | T-741 |
+| #384 | [gh action] requested | closed (2026-12-01: `level2.yml` 45997598202 and `runner-image.yml` 45997603287 on `8973d2ff` and `user-gate.yml` 46007175384 on `0f992712` passed; gate 45997592795 failed the step `Test` of the job `test`, T-744) | T-741 |
 | #341 | [gh action] requested | closed (on `e4627e6` and `14883d7`: gate 44874012469, `level2.yml` 44874016083, `runner-image.yml` 44874019156, `hosted-snapshot.yml` 44874022336, `hosted-boot.yml` 44878540271 and `user-gate.yml` 44878038200 green) | T-583, T-545, T-581, T-549, T-573, T-532, T-403, T-556, T-582 |
 | #65 | cfb asks: tracker for the 2 asks of cfb owned by podrunner (from podcrates#35) | open (a tracker; each ask maps to the entries of its line) | T-001, T-040, T-479, T-480, T-481, T-482, T-483, T-484, T-485, T-487, T-491, T-492, T-497, T-500, T-501, T-502, T-505, T-507, T-512, T-525, T-526, T-527, T-528 |
 | #66 | githome asks: tracker for the 12 asks owned by podrunner (from podcrates#36) | open (a tracker; each ask maps to the entries of its line) | T-001, T-101, T-102, T-103, T-104, T-105, T-106, T-107, T-108, T-162, T-480, T-481, T-482, T-483, T-485, T-486, T-487, T-488, T-491, T-492, T-493, T-494, T-495, T-496, T-497, T-498, T-499, T-500, T-501, T-502, T-503, T-504, T-506, T-507, T-509, T-510, T-511, T-512, T-514, T-515, T-516, T-517, T-518, T-519, T-520, T-521, T-522, T-523, T-524, T-529, T-656, T-657, T-658, T-659, T-660, T-672 |
