@@ -29,7 +29,7 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: PodUtils/podcrates/.github/workflows/issue-sync.yml@22d1a7557c982b8eb5bef5b8c0e030f5ac54f6ef # v0.86.0
+    uses: PodUtils/podcrates/.github/workflows/issue-sync.yml@5b8b2fda49e7f9c63bb9a4b3d5e05762ee4c000d # v0.90.0
     with:
       podcrates_ref: v0.86.0
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
